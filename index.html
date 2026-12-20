@@ -4,84 +4,347 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portofolio — M. Hafiz Zamzami</title>
-</head>
-<body style="margin:0;font-family:system-ui,sans-serif;background:#060918;color:#f8fafc;line-height:1.6">
+  <style>
+    :root {
+      --bg-dark: #060918;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --border-light: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-pink: #f472b6;
+      --accent-green: #22c55e;
+    }
 
-  <header style="position:sticky;top:0;background:rgba(6,9,24,.92);border-bottom:1px solid rgba(255,255,255,.12);padding:14px 20px;z-index:10">
-    <nav style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
-      <a href="#" style="font-weight:800;font-size:18px;color:#38bdf8;text-decoration:none">HafizZamzami.</a>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px">
-        <a href="#tentang" style="color:#cbd5e1;text-decoration:none;margin-right:4px">Tentang</a>
-        <a href="#proyek" style="color:#cbd5e1;text-decoration:none;margin-right:4px">Proyek</a>
-        <a href="https://wa.me" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">WA</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" style="background:#db2777;color:#fff;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">IG</a>
-        <a href="https://tiktok.com" target="_blank" rel="noopener" style="background:#334155;color:#fff;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">TikTok</a>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(6, 9, 24, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 20px;
+      z-index: 10;
+    }
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-right: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--accent-blue); }
+
+    .pill {
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .pill:hover { opacity: 0.9; transform: translateY(-1px); }
+    .pill-wa { background: #16a34a; }
+    .pill-ig { background: #db2777; }
+    .pill-tt { background: #334155; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .hero-content { flex: 1; min-width: 260px; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin: 14px 0 10px;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 0 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn-wa { background: var(--accent-green); color: #052e16; }
+    .btn-ig { background: var(--accent-pink); color: #2e051c; }
+    .btn-tt { background: var(--accent-blue); color: var(--bg-dark); }
+    .btn-email { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
+
+    .avatar-wrap { flex-shrink: 0; margin: 0 auto; }
+
+    .avatar-ring {
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .avatar-ring:hover { transform: scale(1.03); }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      display: block;
+      background: #0f172a;
+    }
+
+    .card-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    h2 { margin: 0 0 14px; }
+
+    .info-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .info-item {
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .info-item small { color: var(--text-dim); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .project-card h3 { margin: 0 0 8px; }
+    .project-card p { color: var(--text-dim); margin: 0; }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent-blue);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-dim);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">HafizZamzami.</a>
+      <div class="nav-links">
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#proyek" class="nav-link">Proyek</a>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="pill pill-wa">WA</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="pill pill-ig">IG</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="pill pill-tt">TikTok</a>
       </div>
     </nav>
   </header>
 
-  <main style="max-width:960px;margin:0 auto;padding:40px 20px">
-
-    <!-- HERO: TEKS DI KIRI, FOTO DI KANAN -->
-    <section style="background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(129,140,248,.18));border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:32px;margin-bottom:32px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px">
-      
-      <!-- KIRI: TEKS & TOMBOL -->
-      <div style="flex:1">
-        <div style="display:inline-block;background:rgba(56,189,248,.18);color:#7dd3fc;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600">Mahasiswa Universitas Madani</div>
-        <h1 style="font-size:36px;margin:14px 0 10px">M. Hafiz Zamzami</h1>
-        <p style="color:#cbd5e1;max-width:540px;margin:0 0 22px">Portofolio personal, catatan tugas kuliah, dan kreasi digital. Aktif di Instagram &amp; TikTok <b>@hafizzett</b>.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a href="https://wa.me" target="_blank" rel="noopener" style="background:#22c55e;color:#052e16;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700">Chat WhatsApp</a>
-          <a href="https://instagram.com" target="_blank" rel="noopener" style="background:#f472b6;color:#2e051c;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700">Instagram @hafizzett</a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener" style="background:#38bdf8;color:#060918;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700">TikTok @hafizzett</a>
-          <a href="mailto:hafizzett@gmail.com" style="background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600">Email</a>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">Mahasiswa Universitas Madani</div>
+        <h1>M. Hafiz Zamzami</h1>
+        <p class="hero-desc">Portofolio personal, catatan tugas kuliah, dan kreasi digital. Aktif di Instagram &amp; TikTok <b>@hafizzett</b>.</p>
+        <div class="btn-group">
+          <a href="https://wa.me" target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-ig">Instagram @hafizzett</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" class="btn btn-tt">TikTok @hafizzett</a>
+          <a href="mailto:hafizzett@gmail.com" class="btn btn-email">Email</a>
         </div>
       </div>
 
-      <!-- KANAN: FOTO GENTO -->
-      <div style="flex-shrink:0">
-        <div style="width:185px;height:185px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#38bdf8,#818cf8,#f472b6);box-shadow:0 0 30px rgba(56,189,248,.35)">
-          <img src="gento.jpeg" alt="M. Hafiz Zamzami" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;display:block;background:#0f172a" />
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <img
+            id="foto-profil"
+            src="./gento.jpeg"
+            alt="M. Hafiz Zamzami"
+            onerror="cobaFotoLain(this)"
+          />
         </div>
       </div>
-
     </section>
 
-    <section id="tentang" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;margin-bottom:32px">
-      <h2 style="margin:0 0 14px">Tentang Saya</h2>
-      <p style="color:#cbd5e1;margin:0 0 18px">Saya <b>M. Hafiz Zamzami</b>, mahasiswa <b>Universitas Madani</b> yang tertarik pada pengembangan web, desain antarmuka, dan pembuatan konten.</p>
-      <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
-        <li style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px"><small style="color:#94a3b8">Kampus</small><br><b>Universitas Madani</b></li>
-        <li style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px"><small style="color:#94a3b8">WhatsApp</small><br><b>0857-4646-7395</b></li>
-        <li style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px"><small style="color:#94a3b8">Email</small><br><b>hafizzett@gmail.com</b></li>
-        <li style="background:rgba(255,255,255,.04);padding:12px;border-radius:12px"><small style="color:#94a3b8">IG &amp; TikTok</small><br><b>@hafizzett</b></li>
+    <section id="tentang" class="card-section">
+      <h2>Tentang Saya</h2>
+      <p style="color:var(--text-muted);margin:0 0 18px">Saya <b>M. Hafiz Zamzami</b>, mahasiswa <b>Universitas Madani</b> yang tertarik pada pengembangan web, desain antarmuka, dan pembuatan konten.</p>
+      <ul class="info-grid">
+        <li class="info-item"><small>Kampus</small><br><b>Universitas Madani</b></li>
+        <li class="info-item"><small>WhatsApp</small><br><b>0857-4646-7395</b></li>
+        <li class="info-item"><small>Email</small><br><b>hafizzett@gmail.com</b></li>
+        <li class="info-item"><small>IG &amp; TikTok</small><br><b>@hafizzett</b></li>
       </ul>
     </section>
 
     <section id="proyek" style="margin-bottom:32px">
-      <h2 style="margin:0 0 14px">Proyek &amp; Karya</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px">
-          <h3 style="margin:0 0 8px">Website Portofolio</h3>
-          <p style="color:#94a3b8;margin:0">Halaman profil dan kontak langsung berbasis HTML.</p>
+      <h2>Proyek &amp; Karya</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Website Portofolio</h3>
+          <p>Halaman profil dan kontak langsung berbasis HTML &amp; CSS.</p>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px">
-          <h3 style="margin:0 0 8px">Eksperimen Kampus</h3>
-          <p style="color:#94a3b8;margin:0">Latihan tata letak dan proyek kuliah di Universitas Madani.</p>
+        <div class="project-card">
+          <h3>Eksperimen Kampus</h3>
+          <p>Latihan tata letak dan proyek kuliah di Universitas Madani.</p>
         </div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px">
-          <h3 style="margin:0 0 8px">Konten @hafizzett</h3>
-          <p style="color:#94a3b8;margin:0 0 12px">Dokumentasi dan karya visual di Instagram serta TikTok.</p>
-          <a href="https://tiktok.com" target="_blank" rel="noopener" style="color:#38bdf8;font-size:14px;font-weight:600;text-decoration:none">Buka TikTok @hafizzett →</a>
+        <div class="project-card">
+          <h3>Konten @hafizzett</h3>
+          <p>Dokumentasi dan karya visual di Instagram serta TikTok.</p>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" class="project-link">Buka TikTok @hafizzett →</a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer style="text-align:center;padding:24px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1);font-size:14px">
+  <footer>
     © 2026 M. Hafiz Zamzami • Universitas Madani (@hafizzett)
   </footer>
+
+  <script>
+    const daftarCoba = [
+      './gento.jpg',
+      './Gento.jpeg',
+      './Gento.jpg',
+      './gento.JPEG',
+      './gento.JPG',
+      './gento.png',
+      './img/gento.jpeg',
+      './img/gento.jpg',
+      './images/gento.jpeg',
+      './images/gento.jpg'
+    ];
+    let indeks = 0;
+
+    function cobaFotoLain(img) {
+      if (indeks < daftarCoba.length) {
+        img.src = daftarCoba[indeks];
+        indeks++;
+      } else {
+        img.onerror = null;
+        img.src = 'https://ui-avatars.com';
+      }
+    }
+  </script>
 
 </body>
 </html>
